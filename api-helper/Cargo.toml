@@ -1,6 +1,6 @@
 [package]
 name = "api-helper"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 rust-version = "1.88"
 description = "Fast and simple API building blocks for Rust"
