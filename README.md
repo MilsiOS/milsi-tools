@@ -12,7 +12,7 @@
 
 # milsi-tools
 
-Ai first. Six small Rust libraries. Each one solves one clear problem, stays easy to read, and works on Windows, Linux and macOS.
+Six small Rust libraries. Each one solves one clear problem, stays easy to read, and works on Windows, Linux and macOS.
 Start with one crate, not all of them. Every crate has rustdoc, runnable examples, tests, and practice projects.
 
 ## Contents
