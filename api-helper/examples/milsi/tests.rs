@@ -19,12 +19,12 @@ async fn milsi_endpoints() -> Result<(), Box<dyn std::error::Error>> {
         (
             "/hello",
             StatusCode::OK,
-            json!({"message": "Привет! Это быстрый API на MilsiOS.", "lang": "ru"}),
+            json!({"message": "Hello from MilsiOS!", "lang": "en"}),
         ),
         (
             "/status",
             StatusCode::OK,
-            json!({"status": "ok", "application": "MyRuSite"}),
+            json!({"status": "ok", "application": "MySite"}),
         ),
         (
             "/missing",

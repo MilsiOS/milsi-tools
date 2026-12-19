@@ -1,38 +1,54 @@
-# API на MilsiOS
+# MilsiOS API example
 
-Из корня репозитория запустите сервер через Cargo. Нужен Rust 1.88 или новее.
+Run the following command from the repository root with Rust 1.88 or later.
 
 ```sh
 cargo run --locked --manifest-path api-helper/Cargo.toml --example milsi
 ```
 
-Откройте любой адрес из таблицы в браузере. Чтобы остановить сервер, нажмите Ctrl+C.
+Open [the greeting](http://localhost:3000/hello) in a browser. Press Ctrl+C in
+the terminal to stop the server.
 
-| GET | Что вернёт сервер |
-| --- | --- |
-| [/hello](http://localhost:3000/hello) | Приветствие и код языка `ru` |
-| [/status](http://localhost:3000/status) | `{"status":"ok","application":"MyRuSite"}` |
-| [/health](http://localhost:3000/health) | Текст `ok` |
-| [/missing](http://localhost:3000/missing) | HTTP 404 и `{"error":"route not found"}` |
+## Endpoint reference
 
-В [main.rs](main.rs) функция `app()` задаёт имя приложения и маршруты.
-Чтобы сменить имя, замените `MyRuSite` в вызове `.set("app_name", "MyRuSite")`.
-Обработчик `status` читает его из общего состояния при каждом запросе.
+All four requests use GET and take no parameters. The server returns JSON
+except for the plain-text health check.
 
-## Как добавить маршрут
+| Path | HTTP status | Response body |
+| --- | --- | --- |
+| [`/hello`](http://localhost:3000/hello) | 200 OK | `{"message":"Hello from MilsiOS!","lang":"en"}` |
+| [`/status`](http://localhost:3000/status) | 200 OK | `{"status":"ok","application":"MySite"}` |
+| [`/health`](http://localhost:3000/health) | 200 OK | `ok` |
+| [`/missing`](http://localhost:3000/missing) or any unknown path | 404 Not Found | `{"error":"route not found"}` |
 
-Вставьте строку в цепочку после `.get("/status", status)` и перезапустите сервер.
+To check the status code and headers as well as the body, run these commands
+in a second terminal.
+
+```sh
+curl -i http://localhost:3000/status
+curl -i http://localhost:3000/missing
+```
+
+## Change the application name
+
+In [main.rs](main.rs), replace `MySite` in `.set("app_name", "MySite")` and
+restart the server. The `status` handler reads the name from shared state on
+each request. If you remove the setting, the handler uses `MilsiApp`.
+
+## Add a route
+
+In `app()`, add this line after `.get("/status", status)`.
 
 ```rust
 .get("/version", ok(json!({ "version": "1.0" })))
 ```
 
-Теперь откройте [http://localhost:3000/version](http://localhost:3000/version).
-Для обработки данных запроса вместо готового ответа передайте асинхронную функцию.
-Пример POST есть в [документации библиотеки](../../README.md#quick-start).
+Restart the server and open [the version endpoint](http://localhost:3000/version).
+For routes that read request data, pass an async handler. The
+[POST example](../../README.md#quick-start) shows how to accept a JSON body.
 
-## Адрес и порт
+## Change the address or port
 
-По умолчанию сервер слушает все сетевые интерфейсы IPv4 на порту 3000.
-Для доступа только с этого компьютера замените `0.0.0.0` на `127.0.0.1` в `.serve(...)`.
-Если порт занят, задайте `let port = 3001;` и откройте ссылку из терминала.
+The server listens on all IPv4 interfaces on port 3000. For local access only,
+replace `0.0.0.0` with `127.0.0.1` in `.serve(...)`. If port 3000 is busy,
+change `port` to 3001 and use the URL printed at startup.

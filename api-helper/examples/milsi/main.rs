@@ -10,12 +10,12 @@ async fn status(State(state): State<AppState>) -> Json<Value> {
 
 fn app() -> Api {
     let greeting = json!({
-        "message": "Привет! Это быстрый API на MilsiOS.",
-        "lang": "ru"
+        "message": "Hello from MilsiOS!",
+        "lang": "en"
     });
 
     Api::new()
-        .set("app_name", "MyRuSite")
+        .set("app_name", "MySite")
         .get("/hello", ok(greeting))
         .get("/status", status)
 }
@@ -23,6 +23,6 @@ fn app() -> Api {
 #[tokio::main]
 async fn main() -> std::io::Result<()> {
     let port = 3000;
-    println!("Запуск сервера на http://localhost:{port}/hello");
+    println!("Starting the server at http://localhost:{port}/hello");
     app().serve(("0.0.0.0", port)).await
 }

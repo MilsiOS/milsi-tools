@@ -14,7 +14,7 @@ Open [the greeting](http://localhost:3000/hello) or [the status page](http://loc
 The [example](examples/milsi/main.rs) listens on all IPv4 interfaces.
 Use `127.0.0.1:3000` for local access only.
 
-[Инструкция на русском](examples/milsi/README.md)
+[See the endpoint reference and add your first route](examples/milsi/README.md).
 
 ## Quick start
 
@@ -44,7 +44,15 @@ async fn main() -> std::io::Result<()> {
 }
 ```
 
-The POST example returns the submitted JSON with status 201 without storing it.
+Try the routes in a second terminal with curl 7.82 or later.
+
+```sh
+curl -i http://127.0.0.1:3000/hello
+curl -i --json '{"name":"pencil"}' http://127.0.0.1:3000/items
+```
+
+The GET request returns `200 OK` with `{"message":"Hello!"}`.
+The POST request returns `201 Created` with `{"name":"pencil"}` without storing the item.
 Use `.set("name", "MilsiApp")` and `State<AppState>` to share values across requests.
 Call `.into_router()` to add Axum middleware or other HTTP methods.
 
@@ -71,9 +79,11 @@ assert!(sha256_verify(b"secret", &hash));
 `sha1_hex`, `sha256_hex`, `sha1_verify`, `sha256_verify` and `secure_eq` use
 constant-time comparison. SHA-1 is for compatibility only.
 
-## Docs
+## API reference
 
-https://docs.rs/api-helper
+Run `cargo doc --no-deps --open` from the `api-helper` directory to browse the
+API in this checkout, including the `Api` builder and its examples.
+For released versions, see [api-helper on docs.rs](https://docs.rs/api-helper).
 
 ## Authors
 
