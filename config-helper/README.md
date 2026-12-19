@@ -1,4 +1,4 @@
-# config-helper
+# milsi-config
 
 Easy config loading from TOML, ENV, INI and YAML with defaults.
 
@@ -6,7 +6,7 @@ Easy config loading from TOML, ENV, INI and YAML with defaults.
 
 ```toml
 [dependencies]
-config-helper = "0.1.0"
+milsi-config = "0.1.0"
 ```
 
 ## Quick start

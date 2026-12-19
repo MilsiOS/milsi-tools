@@ -1,4 +1,4 @@
-use config_helper::*;
+use milsi_config::*;
 
 #[test]
 fn set_and_get() {

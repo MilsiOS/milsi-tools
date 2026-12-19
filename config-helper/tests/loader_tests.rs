@@ -1,4 +1,4 @@
-use config_helper::*;
+use milsi_config::*;
 use std::fs;
 
 #[test]

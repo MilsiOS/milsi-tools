@@ -1,5 +1,5 @@
 [package]
-name = "config-helper"
+name = "milsi-config"
 version = "0.1.0"
 edition = "2024"
 description = "Easy config loading from TOML, ENV, INI and YAML with defaults"
@@ -9,7 +9,7 @@ repository = "https://github.com/MilsiOS/milsi-tools"
 documentation = "https://docs.rs/config-helper"
 
 [lib]
-name = "config_helper"
+name = "milsi_config"
 path = "src/lib.rs"
 
 [dependencies]

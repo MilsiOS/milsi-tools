@@ -1,4 +1,4 @@
-use config_helper::*;
+use milsi_config::*;
 
 fn main() {
     let mut cfg = Config::new();
