@@ -8,8 +8,6 @@ When a program asks a question, it needs to read the answer. Doing that by hand 
 
 ## First example
 
-Add the library to your project, then write:
-
 ```rust
 use input_helper::*;
 
@@ -29,4 +27,4 @@ Run it, type your name, and the program will greet you.
 
 ## Next steps
 
-Read `02-basic-input.md` to see all the ways to ask for text.
+Read `02-installation.md` to add the library to your project.

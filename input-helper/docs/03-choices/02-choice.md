@@ -1,16 +1,8 @@
-# Choices and Yes/No
+# Pick from a List
 
-This page shows how to ask a person to pick from a list or answer yes or no.
+This page shows how to let a person pick an item from a list.
 
-## Yes or no
-
-```rust
-let again = input_yes_no("Try again? (yes/no): ");
-```
-
-The program understands `y`, `yes`, `1`, `true` as yes, and `n`, `no`, `0`, `false` as no. If the answer is something else, it asks again.
-
-## Pick from a list
+## Pick and get the position
 
 ```rust
 let drinks = ["Coffee", "Tea", "Juice"];
@@ -30,6 +22,5 @@ println!("You picked: {}", drink);
 
 ## Summary
 
-- `input_yes_no` — safe yes/no question.
 - `input_choice` — pick an item and get its position.
 - `input_choice_value` — pick an item and get the item itself.

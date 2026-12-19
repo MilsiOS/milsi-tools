@@ -1,0 +1,43 @@
+# Function List
+
+Here is every function in input-helper at a glance.
+
+## Basic input
+
+- `input(prompt)` — ask for text, get clean text.
+- `input_raw(prompt)` — ask for text, get exactly what was typed.
+- `input_line()` — read a line with no question.
+- `input_opt(prompt)` — read safely, returns `Some` or `None`.
+
+## Types
+
+- `input_int(prompt)` — whole number once.
+- `input_f64(prompt)` — decimal number once.
+- `input_i32(prompt)` — small signed number once.
+- `input_u32(prompt)` — small unsigned number once.
+- `input_u64(prompt)` — big unsigned number once.
+- `input_usize(prompt)` — index number once.
+- `input_parse::<T>(prompt)` — any type once.
+- `input_bool(prompt)` — yes or no once.
+- `input_char(prompt)` — single character once.
+
+## Loops
+
+- `input_int_loop(prompt)` — whole number until valid.
+- `input_f64_loop(prompt)` — decimal number until valid.
+- `input_parse_loop::<T>(prompt, err)` — any type until valid.
+
+## Required fields
+
+- `input_required(prompt)` — text that cannot be empty.
+
+## Choices
+
+- `input_yes_no(prompt)` — safe yes or no question.
+- `input_choice(prompt, options)` — pick an item and get its position.
+- `input_choice_value(prompt, options)` — pick an item and get the item itself.
+
+## Passwords
+
+- `input_password(prompt)` — hidden password input.
+- `input_password_required(prompt)` — hidden password that cannot be empty.

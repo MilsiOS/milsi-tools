@@ -24,20 +24,8 @@ let raw = input_raw("Type anything: ");
 let line = input_line();
 ```
 
-## Safe reading when input may end
-
-If the user closes the input (for example, presses Ctrl+D), the program can stop gently instead of crashing.
-
-```rust
-match input_opt("Type something: ") {
-    Some(text) => println!("You typed: {}", text),
-    None => println!("Input closed."),
-}
-```
-
 ## Summary
 
 - `input` — ask and get clean text.
 - `input_raw` — ask and get exactly what was typed.
 - `input_line` — read a line with no question.
-- `input_opt` — read safely, even if input ends.
