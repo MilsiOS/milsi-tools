@@ -6,7 +6,7 @@ Fast and simple building blocks for APIs in Rust.
 
 ```toml
 [dependencies]
-api-helper = "0.1.4"
+api-helper = "0.1.5"
 ```
 
 ## Quick start
