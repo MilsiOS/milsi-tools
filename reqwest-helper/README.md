@@ -6,7 +6,7 @@ Small helpers for HTTP client code with reqwest.
 
 ```toml
 [dependencies]
-reqwest-helper = "0.1.5"
+reqwest-helper = "0.1.6"
 ```
 
 ## Quick start
