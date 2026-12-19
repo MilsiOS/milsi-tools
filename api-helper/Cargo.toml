@@ -1,0 +1,23 @@
+[package]
+name = "api-helper"
+version = "0.1.0"
+edition = "2024"
+description = "Fast and simple API building blocks for Rust"
+license = "MIT"
+authors = ["Milsidie & Sinvides"]
+repository = "https://github.com/MilsiOS/milsi-tools"
+documentation = "https://docs.rs/api-helper"
+
+[lib]
+name = "api_helper"
+path = "src/lib.rs"
+
+[dependencies]
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tower = "0.5"
+reqwest = { version = "0.12", features = ["json"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
