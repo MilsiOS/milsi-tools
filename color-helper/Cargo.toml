@@ -1,12 +1,11 @@
 [package]
 name = "color-helper"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Easy ANSI colors and styles for console output"
 license = "MIT"
 authors = ["Milsidie & Sinvides"]
 repository = "https://github.com/MilsiOS/milsi-tools"
-homepage = "https://github.com/MilsiOS/milsi-tools"
 documentation = "https://docs.rs/color-helper"
 
 [lib]
