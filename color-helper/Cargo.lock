@@ -19,7 +19,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "color-helper"
-version = "0.1.11"
+version = "0.1.12"
 dependencies = [
  "input-helper",
  "sha1",
@@ -67,7 +67,7 @@ dependencies = [
 
 [[package]]
 name = "input-helper"
-version = "0.2.9"
+version = "0.2.10"
 dependencies = [
  "rpassword",
  "sha1",
