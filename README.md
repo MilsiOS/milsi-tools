@@ -32,12 +32,12 @@ Start with one crate, not all of them. Every crate has rustdoc, runnable example
 
 | Crate            | Version | What it does                                                             | Links                                                                                            |
 | ---------------- | ------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| `input-helper`   | 0.2.8   | Console input: text, numbers, choices, passwords, retry loops            | [crates.io](https://crates.io/crates/input-helper) · [docs.rs](https://docs.rs/input-helper)     |
-| `color-helper`   | 0.1.10  | ANSI colors, RGB, styles, hex colors, sanitizing text                    | [crates.io](https://crates.io/crates/color-helper) · [docs.rs](https://docs.rs/color-helper)     |
-| `milsi-config`   | 0.1.5   | Load TOML, YAML, INI and `.env` with defaults and duplicate-key policies | [crates.io](https://crates.io/crates/milsi-config) · [docs.rs](https://docs.rs/milsi-config)     |
-| `axum-helper`    | 0.1.4   | JSON errors and a health router for axum services                        | [crates.io](https://crates.io/crates/axum-helper) · [docs.rs](https://docs.rs/axum-helper)       |
-| `reqwest-helper` | 0.1.4   | Typed GET/POST helpers with URL scheme validation                        | [crates.io](https://crates.io/crates/reqwest-helper) · [docs.rs](https://docs.rs/reqwest-helper) |
-| `api-helper`     | 0.1.4   | JSON responses, shared state and an API router                           | [crates.io](https://crates.io/crates/api-helper) · [docs.rs](https://docs.rs/api-helper)         |
+| `input-helper`   | 0.2.10   | Console input: text, numbers, choices, passwords, retry loops            | [crates.io](https://crates.io/crates/input-helper) · [docs.rs](https://docs.rs/input-helper)     |
+| `color-helper`   | 0.1.12  | ANSI colors, RGB, styles, hex colors, sanitizing text                    | [crates.io](https://crates.io/crates/color-helper) · [docs.rs](https://docs.rs/color-helper)     |
+| `milsi-config`   | 0.1.7   | Load TOML, YAML, INI and `.env` with defaults and duplicate-key policies | [crates.io](https://crates.io/crates/milsi-config) · [docs.rs](https://docs.rs/milsi-config)     |
+| `axum-helper`    | 0.1.6   | JSON errors and a health router for axum services                        | [crates.io](https://crates.io/crates/axum-helper) · [docs.rs](https://docs.rs/axum-helper)       |
+| `reqwest-helper` | 0.1.6   | Typed GET/POST helpers with URL scheme validation                        | [crates.io](https://crates.io/crates/reqwest-helper) · [docs.rs](https://docs.rs/reqwest-helper) |
+| `api-helper`     | 0.1.6   | JSON responses, shared state and an API router                           | [crates.io](https://crates.io/crates/api-helper) · [docs.rs](https://docs.rs/api-helper)         |
 
 The `config-helper` folder publishes the crate named `milsi-config`; its library is `milsi_config`.
 
