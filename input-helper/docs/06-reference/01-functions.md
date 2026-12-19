@@ -2,6 +2,13 @@
 
 Here is every function in input-helper at a glance.
 
+## Output
+
+Use `use input_helper::print;` to select the crate's macro explicitly.
+`print!("Hello")` adds a newline. A trailing space keeps the line open,
+and `print!("Hello\n")` writes exactly one newline. These rules also apply
+to formatted output such as `print!("Score: {}", 42)`.
+
 ## Basic input
 
 - `input(prompt)` — ask for text, get clean text.

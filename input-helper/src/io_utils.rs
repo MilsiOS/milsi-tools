@@ -17,7 +17,7 @@ use std::io::{self, Write};
 /// println!("You live in {}.", city);
 /// ```
 pub fn input(prompt: &str) -> String {
-    print!("{}", prompt);
+    std::print!("{}", prompt);
     let _ = io::stdout().flush();
     let mut s = String::new();
     if io::stdin().read_line(&mut s).is_err() {
@@ -37,7 +37,7 @@ pub fn input(prompt: &str) -> String {
 /// println!("You typed {:?}", line);
 /// ```
 pub fn input_raw(prompt: &str) -> String {
-    print!("{}", prompt);
+    std::print!("{}", prompt);
     let _ = io::stdout().flush();
     let mut s = String::new();
     if io::stdin().read_line(&mut s).is_err() {
@@ -97,7 +97,7 @@ pub fn input_line_opt() -> Option<String> {
 /// }
 /// ```
 pub fn input_opt(prompt: &str) -> Option<String> {
-    print!("{}", prompt);
+    std::print!("{}", prompt);
     let _ = io::stdout().flush();
     let mut s = String::new();
     match io::stdin().read_line(&mut s) {
