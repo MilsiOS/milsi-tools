@@ -19,6 +19,7 @@
 //!
 //! # Groups of functions
 //!
+//! - Output: [`print!`] for formatted lines and prompts.
 //! - Text: [`input`], [`input_raw`], [`input_line`], [`input_opt`], [`input_line_opt`].
 //! - One value: [`input_int`], [`input_f64`], [`input_bool`], [`input_char`], [`input_parse`].
 //! - Keep asking: [`input_int_loop`], [`input_f64_loop`], [`input_int_in_range`],
@@ -35,6 +36,7 @@
 
 mod io_utils;
 mod loops;
+mod output;
 mod parse;
 mod password;
 pub mod security;

@@ -3,25 +3,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/01-tests.yml">
-    <img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/01-tests.yml/badge.svg" alt="Tests">
-  </a>
-  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/02-format-lint.yml">
-    <img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/02-format-lint.yml/badge.svg" alt="Format and Lint">
-  </a>
-  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/03-docs.yml">
-    <img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/03-docs.yml/badge.svg" alt="Documentation">
-  </a>
+  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/01-tests.yml"><img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/01-tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/02-format-lint.yml"><img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/02-format-lint.yml/badge.svg" alt="Format and Lint"></a>
+  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/03-docs.yml"><img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/03-docs.yml/badge.svg" alt="Documentation"></a>
   <img src="https://img.shields.io/badge/rust-1.88%2B-orange.svg" alt="Rust 1.88+">
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3">
-  </a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
 # milsi-tools
 
 Six small Rust libraries. Each one solves one clear problem, stays easy to read, and works on Windows, Linux and macOS.
-
 Start with one crate, not all of them. Every crate has rustdoc, runnable examples, tests, and practice projects.
 
 ## Contents
@@ -144,4 +135,4 @@ See [SECURITY.md](SECURITY.md). Do not report vulnerabilities in public issues.
 
 ## License
 
-Licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE).
+Licensed under the [MIT License](LICENSE).

@@ -28,6 +28,40 @@ fn main() {
 }
 ```
 
+## Print text and prompts
+
+Import `print` explicitly because Rust also provides a macro with that name.
+Use `std::print!` for the standard behavior. `println!` works as usual.
+
+```rust
+use input_helper::print;
+
+fn main() {
+    print!("Hello, world!");
+    print!("Hello, ");
+    print!("world!\n");
+    print!("Score: {}", 42);
+    println!("Done");
+}
+```
+
+```text
+Hello, world!
+Hello, world!
+Score: 42
+Done
+```
+
+The macro checks the last character after formatting. A trailing ASCII space
+keeps the line open and flushes the prompt immediately. A final `\n` is kept
+as written. Otherwise the macro adds one newline.
+
+With `color-helper`, `print!("{}", red("Your name: "))` ends the line because
+the ANSI reset follows the space. To keep the cursor beside a colored prompt,
+put the space outside the color call, as in `print!("{} ", red("Your name:"))`.
+
+Run `cargo run --example ex10_print` from the `input-helper` directory.
+
 ## Ranged numbers and confirmation
 
 ```rust
