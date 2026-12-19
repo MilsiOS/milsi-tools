@@ -8,7 +8,13 @@ Add this to your Cargo.toml:
 
 ```toml
 [dependencies]
-input-helper = { path = "path/to/input-helper" }
+input-helper = "0.2.0"
+```
+
+Or run:
+
+```
+cargo add input-helper
 ```
 
 ## Quick start
@@ -24,12 +30,28 @@ fn main() {
 
 ## Documentation
 
-- `docs/01-getting-started.md`
-- `docs/02-basic-input.md`
-- `docs/03-numbers.md`
-- `docs/04-choices.md`
-- `docs/05-required-and-passwords.md`
-- `docs/06-practice-projects.md`
+- `docs/README.md`
+- `docs/01-basics/01-getting-started.md`
+- `docs/01-basics/02-installation.md`
+- `docs/01-basics/03-basic-input.md`
+- `docs/01-basics/04-safe-reading.md`
+- `docs/02-types/01-numbers.md`
+- `docs/02-types/02-other-types.md`
+- `docs/02-types/03-generic-parsing.md`
+- `docs/03-choices/01-yes-no.md`
+- `docs/03-choices/02-choice.md`
+- `docs/03-choices/03-required.md`
+- `docs/04-security/01-passwords.md`
+- `docs/05-practice/01-projects.md`
+- `docs/05-practice/02-ideas.md`
+- `docs/06-reference/01-functions.md`
+- `docs/06-reference/02-errors.md`
+
+## Links
+
+- Crate: https://crates.io/crates/input-helper
+- Docs: https://docs.rs/input-helper
+- Source: https://github.com/MilsiOS/milsi-tools
 
 ## Practice projects
 
