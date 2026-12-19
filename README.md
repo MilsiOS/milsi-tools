@@ -14,6 +14,7 @@
 
 <p align="center">
   <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Rust/rust3.svg" alt="Rust">
+  <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/PowerShell/powershell3.svg" alt="PowerShell">
   <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Linux/linux3.svg" alt="Linux">
 </p>
 
@@ -32,7 +33,22 @@ A simple library for asking questions in the console.
 - Does not crash when input ends.
 - Works on Windows, Linux, and macOS.
 
+Install:
+
+```toml
+[dependencies]
+input-helper = "0.2.0"
 ```
+
+Or with Cargo:
+
+```
+cargo add input-helper
+```
+
+Use:
+
+```rust
 use input_helper::*;
 
 fn main() {
@@ -40,6 +56,11 @@ fn main() {
     println!("Hello, {}!", name);
 }
 ```
+
+Links:
+
+- Crate: https://crates.io/crates/input-helper
+- Docs: https://docs.rs/input-helper
 
 ## Examples
 
@@ -61,7 +82,7 @@ The `input-helper/docs` folder explains everything in plain English, step by ste
 - [ ] Add logging library
 - [ ] Add config file helper
 - [ ] Add more practice projects
-- [ ] Publish to crates.io
+- [x] Publish to crates.io
 
 ## License
 
