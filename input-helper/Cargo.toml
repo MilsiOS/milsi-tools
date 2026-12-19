@@ -6,7 +6,6 @@ description = "Easy console input for Rust"
 license = "MIT"
 authors = ["Milsidie & Sinvides"]
 repository = "https://github.com/MilsiOS/milsi-tools"
-homepage = "https://github.com/MilsiOS/milsi-tools"
 documentation = "https://docs.rs/input-helper"
 
 [lib]
