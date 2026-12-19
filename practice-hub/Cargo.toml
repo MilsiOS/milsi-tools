@@ -1,0 +1,3 @@
+[workspace]
+members = ["small", "medium", "large"]
+resolver = "2"

@@ -1,0 +1,4 @@
+app = "Practice Large"
+port = 3001
+debug = true
+welcome = "Welcome to the task board"
