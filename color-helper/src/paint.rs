@@ -41,7 +41,7 @@ pub fn strip_ansi(text: &str) -> String {
         }
         if chars.peek() == Some(&'[') {
             chars.next();
-            while let Some(inner) = chars.next() {
+            for inner in chars.by_ref() {
                 if ('@'..='~').contains(&inner) {
                     break;
                 }
