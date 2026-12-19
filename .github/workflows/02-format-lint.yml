@@ -1,0 +1,36 @@
+name: 02 - Format and Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    name: Check format and warnings
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust with components
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Check formatting
+        run: |
+          cargo fmt --all -- --check
+        continue-on-error: true
+
+      - name: Check all crates with Clippy
+        shell: pwsh
+        run: |
+          $crates = @('config-helper','input-helper','color-helper','axum-helper','reqwest-helper','api-helper')
+          foreach ($c in $crates) {
+            Write-Host "--- $c ---"
+            Push-Location $c
+            cargo clippy --all-targets -- -D warnings
+            if ($LASTEXITCODE -ne 0) { throw "Clippy failed in $c" }
+            Pop-Location
+          }

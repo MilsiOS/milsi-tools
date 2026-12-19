@@ -1,0 +1,46 @@
+name: 03 - Documentation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  docs:
+    name: Build and check documentation
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Check docs render without warnings
+        shell: pwsh
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: |
+          $crates = @('config-helper','input-helper','color-helper','axum-helper','reqwest-helper','api-helper')
+          foreach ($c in $crates) {
+            Write-Host "--- doc: $c ---"
+            Push-Location $c
+            cargo doc --no-deps
+            if ($LASTEXITCODE -ne 0) { throw "Docs failed in $c" }
+            Pop-Location
+          }
+
+      - name: Check docs.rs metadata
+        shell: pwsh
+        run: |
+          $crates = @('config-helper','input-helper','color-helper','axum-helper','reqwest-helper','api-helper')
+          foreach ($c in $crates) {
+            $manifest = Join-Path $c 'Cargo.toml'
+            $text = Get-Content $manifest -Raw
+            if ($text -notmatch 'documentation\s*=') {
+              throw "$manifest is missing documentation field"
+            }
+            if ($text -notmatch 'repository\s*=') {
+              throw "$manifest is missing repository field"
+            }
+          }

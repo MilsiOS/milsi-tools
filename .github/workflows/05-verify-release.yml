@@ -1,0 +1,60 @@
+name: 05 - Verify Release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Verify manifests and version sync
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check versions match README
+        shell: pwsh
+        run: |
+          $pairs = @(
+            @{ Dir = 'config-helper';   ReadmeKey = 'milsi-config = ' },
+            @{ Dir = 'input-helper';    ReadmeKey = 'input-helper = ' },
+            @{ Dir = 'color-helper';    ReadmeKey = 'color-helper = ' },
+            @{ Dir = 'axum-helper';     ReadmeKey = 'axum-helper = ' },
+            @{ Dir = 'reqwest-helper';  ReadmeKey = 'reqwest-helper = ' },
+            @{ Dir = 'api-helper';      ReadmeKey = 'api-helper = ' }
+          )
+
+          foreach ($p in $pairs) {
+            $manifest = Join-Path $p.Dir 'Cargo.toml'
+            $version = Select-String -Path $manifest -Pattern '^version\s*=\s*"([^"]+)"' |
+              ForEach-Object { $_.Matches[0].Groups[1].Value }
+
+            $readme = Join-Path $p.Dir 'README.md'
+            if (-not (Select-String -Path $readme -SimpleMatch "$($p.ReadmeKey)`"$version`"" -Quiet)) {
+              throw "$readme does not mention version $version from $manifest"
+            }
+            Write-Host "$($p.Dir): README and Cargo.toml agree on $version"
+          }
+
+      - name: Check all manifests use edition 2024
+        shell: pwsh
+        run: |
+          $crates = @('config-helper','input-helper','color-helper','axum-helper','reqwest-helper','api-helper')
+          foreach ($c in $crates) {
+            $manifest = Join-Path $c 'Cargo.toml'
+            if (-not (Select-String -Path $manifest -SimpleMatch 'edition = "2024"' -Quiet)) {
+              throw "$manifest must use edition 2024"
+            }
+          }
+
+      - name: Verify every crate packages cleanly
+        shell: pwsh
+        run: |
+          $crates = @('config-helper','input-helper','color-helper','axum-helper','reqwest-helper','api-helper')
+          foreach ($c in $crates) {
+            Push-Location $c
+            cargo package --allow-dirty --no-verify
+            if ($LASTEXITCODE -ne 0) { throw "Packaging failed for $c" }
+            Pop-Location
+          }

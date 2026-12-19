@@ -143,6 +143,26 @@ The `input-helper/docs` folder explains everything in plain English, step by ste
 - [ ] Add logging library
 - [ ] Add more practice projects
 
+## Contributing
+
+New programmers are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests and PR rules. Use the issue templates and fill in the PR template.
+
+## Continuous integration
+
+Five workflows run on `main` and on pull requests:
+
+1. `01-tests.yml` — tests and doc tests for every crate.
+2. `02-format-lint.yml` — formatting and Clippy with `-D warnings`.
+3. `03-docs.yml` — rustdoc with `-D warnings` and docs.rs metadata check.
+4. `04-publish.yml` — publishes changed crates to crates.io when their version increases.
+5. `05-verify-release.yml` — version sync, edition 2024, and package checks.
+
+Publishing needs the `CARGO_REGISTRY_TOKEN` secret configured in the repository settings.
+
+## Security
+
+See [SECURITY.md](SECURITY.md). Do not report vulnerabilities in public issues.
+
 ## License
 
 MIT

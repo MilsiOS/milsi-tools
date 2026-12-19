@@ -1,0 +1,40 @@
+name: 01 - Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test all crates
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        crate:
+          - config-helper
+          - input-helper
+          - color-helper
+          - axum-helper
+          - reqwest-helper
+          - api-helper
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo registry and build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: ${{ matrix.crate }}
+
+      - name: Run tests and examples
+        working-directory: ${{ matrix.crate }}
+        run: cargo test --all-targets
+
+      - name: Run documentation tests
+        working-directory: ${{ matrix.crate }}
+        run: cargo test --doc

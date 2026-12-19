@@ -1,0 +1,71 @@
+name: 04 - Publish to crates.io
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/Cargo.toml'
+      - '**/src/**'
+      - '.github/workflows/04-publish.yml'
+
+jobs:
+  publish:
+    name: Publish changed crates
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Detect changed crates and publish
+        shell: pwsh
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          $crates = @(
+            @{ Dir = 'config-helper';    Name = 'milsi-config' },
+            @{ Dir = 'input-helper';     Name = 'input-helper' },
+            @{ Dir = 'color-helper';     Name = 'color-helper' },
+            @{ Dir = 'axum-helper';      Name = 'axum-helper' },
+            @{ Dir = 'reqwest-helper';   Name = 'reqwest-helper' },
+            @{ Dir = 'api-helper';       Name = 'api-helper' }
+          )
+
+          $changed = git diff --name-only HEAD~1 HEAD
+          Write-Host "Changed files:"
+          Write-Host $changed
+
+          foreach ($c in $crates) {
+            $touched = $changed | Where-Object { $_ -like "$($c.Dir)/*" }
+            if (-not $touched) { continue }
+
+            $manifest = Join-Path $c.Dir 'Cargo.toml'
+            $local = Select-String -Path $manifest -Pattern '^version\s*=\s*"([^"]+)"' |
+              ForEach-Object { $_.Matches[0].Groups[1].Value }
+
+            if (-not $local) { throw "Cannot read local version of $($c.Name)" }
+
+            try {
+              $remote = Invoke-RestMethod `
+                -Uri "https://crates.io/api/v1/crates/$($c.Name)" `
+                -Headers @{ 'User-Agent' = 'milsi-tools-ci' } `
+                -TimeoutSec 30
+              $latest = $remote.crate.max_version
+            } catch {
+              $latest = "0.0.0"
+            }
+
+            if ($local -eq $latest) {
+              Write-Host "$($c.Name) $local is already published - skipping. Bump the version to release."
+              continue
+            }
+
+            Write-Host "Publishing $($c.Name) $local (crates.io has $latest)"
+            Push-Location $c.Dir
+            cargo publish --locked
+            if ($LASTEXITCODE -ne 0) { throw "Failed to publish $($c.Name)" }
+            Pop-Location
+          }

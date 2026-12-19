@@ -1,0 +1,30 @@
+name: Question
+description: Ask how to use something or why it works a certain way
+title: "[Question]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Beginners are welcome. There are no silly questions — ask clearly and we will help.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: Include code or error messages if you have them.
+      render: rust
+    validations:
+      required: false
+  - type: input
+    id: context
+    attributes:
+      label: Where are you stuck?
+      placeholder: "e.g. reading a .env file with milsi-config"
+    validations:
+      required: false

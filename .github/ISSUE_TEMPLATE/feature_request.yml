@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest an improvement or a new helper
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        New ideas are welcome. Keep it small and focused — one idea per issue.
+  - type: dropdown
+    id: crate
+    attributes:
+      label: Which crate?
+      options:
+        - input-helper
+        - color-helper
+        - milsi-config
+        - axum-helper
+        - reqwest-helper
+        - api-helper
+        - new crate
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the situation where you needed this.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like added?
+      description: Describe the function or behavior you imagine.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example API
+      description: Show how you would like to call it.
+      render: rust
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked that this is not already requested
+          required: true
+        - label: I am willing to help implement it
+          required: false
