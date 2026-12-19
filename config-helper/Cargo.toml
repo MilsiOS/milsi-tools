@@ -1,0 +1,17 @@
+[package]
+name = "config-helper"
+version = "0.1.0"
+edition = "2024"
+description = "Easy config loading from TOML, ENV, INI and YAML with defaults"
+license = "MIT"
+authors = ["Milsidie & Sinvides"]
+repository = "https://github.com/MilsiOS/milsi-tools"
+documentation = "https://docs.rs/config-helper"
+
+[lib]
+name = "config_helper"
+path = "src/lib.rs"
+
+[dependencies]
+toml = "0.8"
+serde_yaml = "0.9"
