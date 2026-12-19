@@ -3,19 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/01-tests.yml">
-    <img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/01-tests.yml/badge.svg" alt="Tests">
-  </a>
-  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/02-format-lint.yml">
-    <img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/02-format-lint.yml/badge.svg" alt="Format and Lint">
-  </a>
-  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/03-docs.yml">
-    <img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/03-docs.yml/badge.svg" alt="Documentation">
-  </a>
+  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/01-tests.yml"><img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/01-tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/02-format-lint.yml"><img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/02-format-lint.yml/badge.svg" alt="Format and Lint"></a>
+  <a href="https://github.com/MilsiOS/milsi-tools/actions/workflows/03-docs.yml"><img src="https://github.com/MilsiOS/milsi-tools/actions/workflows/03-docs.yml/badge.svg" alt="Documentation"></a>
   <img src="https://img.shields.io/badge/rust-1.88%2B-orange.svg" alt="Rust 1.88+">
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3">
-  </a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
 </p>
 
 # milsi-tools
