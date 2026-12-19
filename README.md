@@ -32,38 +32,97 @@ A simple library for asking questions in the console.
 - Does not crash when input ends.
 - Works on Windows, Linux, and macOS.
 
-Install:
-
 ```toml
 [dependencies]
 input-helper = "0.2.2"
 ```
 
-Or with Cargo:
-
-```
-cargo add input-helper
-```
-
-Use:
-
-```rust
-use input_helper::*;
-
-fn main() {
-    let name = input("Your name: ");
-    println!("Hello, {}!", name);
-}
-```
-
-Links:
-
 - Crate: https://crates.io/crates/input-helper
 - Docs: https://docs.rs/input-helper
 
+### color-helper
+
+ANSI colors and styles for console output.
+
+- 16 colors, RGB, and background colors.
+- Bold, italic, underline, strikethrough and more.
+- Short functions: `red("...")`, `green("...")`, `bold("...")`.
+
+```toml
+[dependencies]
+color-helper = "0.1.4"
+```
+
+- Crate: https://crates.io/crates/color-helper
+- Docs: https://docs.rs/color-helper
+
+### milsi-config
+
+Load config from TOML, YAML, INI and `.env` with defaults.
+
+- One `Config::load("file")` call.
+- Defaults and environment variable overrides.
+- Builder API for chaining.
+
+```toml
+[dependencies]
+milsi-config = "0.1.0"
+```
+
+- Crate: https://crates.io/crates/milsi-config
+- Docs: https://docs.rs/milsi-config
+
+### axum-helper
+
+Small helpers for axum web services.
+
+- `AppResult<T>` and `AppError` with JSON responses.
+- `json_error`, `json_with_status`, `not_found`.
+- `health_router` with a `/health` endpoint.
+
+```toml
+[dependencies]
+axum-helper = "0.1.0"
+```
+
+- Crate: https://crates.io/crates/axum-helper
+- Docs: https://docs.rs/axum-helper
+
+### reqwest-helper
+
+Small helpers for HTTP client code with reqwest.
+
+- `HttpError` and `HttpResult<T>`.
+- `ClientExt` — `get_text` and `get_json` on `reqwest::Client`.
+- `fetch_text`, `fetch_json`, `post_json`.
+
+```toml
+[dependencies]
+reqwest-helper = "0.1.0"
+```
+
+- Crate: https://crates.io/crates/reqwest-helper
+- Docs: https://docs.rs/reqwest-helper
+
+### api-helper
+
+Fast building blocks for APIs in Rust.
+
+- `ApiError` / `ApiResult<T>` with JSON errors.
+- `ok`, `created`, `AppState`, `api_router`.
+- `fetch_json` for calling other APIs.
+
+```toml
+[dependencies]
+api-helper = "0.1.0"
+```
+
+- Crate: https://crates.io/crates/api-helper
+- Docs: https://docs.rs/api-helper
+
 ## Examples
 
-The `input-helper/examples` folder has small programs that show every function in action.
+Every crate has an `examples` folder with programs you can run with `cargo run --example <name>`.
 
 ## Practice
 
@@ -75,13 +134,14 @@ The `input-helper/docs` folder explains everything in plain English, step by ste
 
 ## Roadmap
 
-- [ ] Add color support
+- [x] Publish to crates.io
+- [x] Add color support
+- [x] Add config file helper
+- [x] Add web/API helpers
 - [ ] Add menu navigation with arrow keys
 - [ ] Add progress bars
 - [ ] Add logging library
-- [ ] Add config file helper
 - [ ] Add more practice projects
-- [x] Publish to crates.io
 
 ## License
 
