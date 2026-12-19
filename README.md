@@ -15,8 +15,6 @@
 <p align="center">
   <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Rust/rust3.svg" alt="Rust">
   <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Linux/linux3.svg" alt="Linux">
-  <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Windows/Windows3.svg" alt="Windows">
-  <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Macos/Macos3.svg" alt="Macos">
 </p>
 
 # milsi-tools
