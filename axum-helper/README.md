@@ -6,7 +6,7 @@ Small helpers for building axum web services.
 
 ```toml
 [dependencies]
-axum-helper = "0.1.3"
+axum-helper = "0.1.4"
 ```
 
 ## Quick start
