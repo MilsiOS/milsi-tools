@@ -1,4 +1,3 @@
-use input_helper::*;
 
 #[test] fn bool_accepts_yes_variants() { assert!(parse_bool("y")); assert!(parse_bool("yes")); assert!(parse_bool("1")); assert!(parse_bool("true")); }
 #[test] fn bool_rejects_no_variants() { assert!(!parse_bool("n")); assert!(!parse_bool("no")); assert!(!parse_bool("0")); assert!(!parse_bool("false")); }
