@@ -1,3 +1,12 @@
+//! Load configuration files into a flat map of keys and values.
+//!
+//! The file format is chosen from the extension: `toml`, `yaml`, `yml`, `ini`
+//! or `env`. Nested tables and INI sections are joined with a dot, so
+//! `[server]` with `port = 80` becomes `server.port`.
+//!
+//! Most users should call [`Config::load`](crate::Config::load) instead of the
+//! functions in this module.
+
 use crate::duplicate::{Duplicate, DuplicatePolicy};
 use crate::value::Value;
 use std::collections::HashMap;
@@ -51,10 +60,38 @@ fn finish(
     Ok(map)
 }
 
+/// Read a file and return its flat map of keys and values.
+///
+/// Repeated keys use [`DuplicatePolicy::Overwrite`]. Arrays in TOML and YAML
+/// are stored as [`Value::Null`], because this crate keeps one value per key.
+///
+/// ```rust,no_run
+/// use milsi_config::load_file;
+/// use std::path::Path;
+///
+/// fn main() -> Result<(), String> {
+///     let map = load_file(Path::new("config.toml"))?;
+///     Ok(())
+/// }
+/// ```
 pub fn load_file(path: &Path) -> Result<HashMap<String, Value>, String> {
     load_file_with_policy(path, DuplicatePolicy::default())
 }
 
+/// Read a file with a specific rule for repeated keys.
+///
+/// [`DuplicatePolicy::Reject`] returns an error that lists every repeated key
+/// with all values seen for it.
+///
+/// ```rust,no_run
+/// use milsi_config::{load_file_with_policy, DuplicatePolicy};
+/// use std::path::Path;
+///
+/// fn main() -> Result<(), String> {
+///     let map = load_file_with_policy(Path::new("config.env"), DuplicatePolicy::Ignore)?;
+///     Ok(())
+/// }
+/// ```
 pub fn load_file_with_policy(
     path: &Path,
     policy: DuplicatePolicy,

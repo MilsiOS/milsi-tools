@@ -1,6 +1,6 @@
 [package]
 name = "color-helper"
-version = "0.1.7"
+version = "0.1.8"
 edition = "2024"
 rust-version = "1.88"
 description = "Easy ANSI colors and styles for console output"
@@ -18,4 +18,4 @@ sha1 = "=0.10.7"
 sha2 = "=0.10.9"
 
 [dev-dependencies]
-input-helper = { path = "../input-helper", version = "=0.2.5" }
+input-helper = { path = "../input-helper", version = "=0.2.6" }

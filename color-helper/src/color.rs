@@ -1,29 +1,76 @@
+//! Colors that can be used for text or background.
+
+/// A terminal color: one of sixteen named colors or a true RGB value.
+///
+/// ```rust
+/// use color_helper::{paint, Color};
+///
+/// let text = paint("hello", Color::Green);
+/// assert!(text.contains("hello"));
+/// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Color {
+    /// Black, foreground code `30`.
     Black,
+    /// Red, foreground code `31`.
     Red,
+    /// Green, foreground code `32`.
     Green,
+    /// Yellow, foreground code `33`.
     Yellow,
+    /// Blue, foreground code `34`.
     Blue,
+    /// Magenta, foreground code `35`.
     Magenta,
+    /// Cyan, foreground code `36`.
     Cyan,
+    /// White, foreground code `37`.
     White,
+    /// Bright black, usually dark gray. Foreground code `90`.
     BrightBlack,
+    /// Bright red, foreground code `91`.
     BrightRed,
+    /// Bright green, foreground code `92`.
     BrightGreen,
+    /// Bright yellow, foreground code `93`.
     BrightYellow,
+    /// Bright blue, foreground code `94`.
     BrightBlue,
+    /// Bright magenta, foreground code `95`.
     BrightMagenta,
+    /// Bright cyan, foreground code `96`.
     BrightCyan,
+    /// Bright white, foreground code `97`.
     BrightWhite,
+    /// A true color made of red, green and blue bytes from `0` to `255`.
     Rgb(u8, u8, u8),
 }
 
 impl Color {
+    /// Build a true RGB color.
+    ///
+    /// This is the same as writing `Color::Rgb(r, g, b)`.
+    ///
+    /// ```rust
+    /// use color_helper::Color;
+    ///
+    /// let orange = Color::from_rgb(255, 128, 0);
+    /// assert_eq!(orange, Color::Rgb(255, 128, 0));
+    /// ```
     pub fn from_rgb(r: u8, g: u8, b: u8) -> Self {
         Color::Rgb(r, g, b)
     }
 
+    /// Return the foreground escape code, without the surrounding `ESC[` and `m`.
+    ///
+    /// For `Color::Rgb` the result contains several numbers joined by `;`.
+    ///
+    /// ```rust
+    /// use color_helper::Color;
+    ///
+    /// assert_eq!(Color::Red.code(), "31");
+    /// assert_eq!(Color::Rgb(1, 2, 3).code(), "38;2;1;2;3");
+    /// ```
     pub fn code(&self) -> String {
         match self {
             Color::Black => "30".to_string(),
@@ -46,6 +93,14 @@ impl Color {
         }
     }
 
+    /// Return the background escape code, without the surrounding `ESC[` and `m`.
+    ///
+    /// ```rust
+    /// use color_helper::Color;
+    ///
+    /// assert_eq!(Color::Blue.bg_code(), "44");
+    /// assert_eq!(Color::Rgb(1, 2, 3).bg_code(), "48;2;1;2;3");
+    /// ```
     pub fn bg_code(&self) -> String {
         match self {
             Color::Black => "40".to_string(),
