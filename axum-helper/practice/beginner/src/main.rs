@@ -1,4 +1,4 @@
-use axum::{routing::get, Json, Router};
+use axum::{routing::get, Router};
 use axum_helper::{json_with_status, AppResult};
 use axum::http::StatusCode;
 

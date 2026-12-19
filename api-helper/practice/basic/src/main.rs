@@ -1,5 +1,5 @@
 use axum::{routing::get, Json, Router};
-use api_helper::{ok, api_router};
+use api_helper::ok;
 
 async fn hello() -> Json<String> {
     ok("hello".to_string())

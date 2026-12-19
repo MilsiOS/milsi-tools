@@ -1,5 +1,5 @@
 use axum::{extract::State, routing::{get, post}, Json, Router};
-use api_helper::{created, ok, ApiError, ApiResult, AppState};
+use api_helper::{created, ok, ApiError, ApiResult};
 use std::sync::{Arc, Mutex};
 
 #[derive(Clone, Default)]

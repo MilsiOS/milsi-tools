@@ -1,4 +1,4 @@
-use reqwest_helper::{post_json, HttpError};
+use reqwest_helper::post_json;
 use serde_json::json;
 
 #[tokio::main]

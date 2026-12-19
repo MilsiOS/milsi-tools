@@ -1,3 +1,7 @@
 [workspace]
-members = ["greeting", "quiz", "menu", "login"]
+members = [
+  "greeting", "quiz", "menu", "login",
+  "basic", "beginner", "elementary", "intermediate",
+  "upper-intermediate", "advanced", "proficient",
+]
 resolver = "2"

@@ -1,4 +1,4 @@
-use axum::{routing::get, Router};
+use axum::Router;
 use axum_helper::health_router;
 
 #[tokio::main]
