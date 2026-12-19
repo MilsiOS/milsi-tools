@@ -250,3 +250,57 @@ pub fn white(text: &str) -> String {
 pub fn gray(text: &str) -> String {
     paint(text, Color::BrightBlack)
 }
+
+/// Extension methods for text that use hex colors.
+///
+/// Bring the trait into scope, then call `.color()` or `.bg_color()` on any
+/// string slice. Both methods accept the same formats as [`Color::from_hex`].
+///
+/// ```rust
+/// use color_helper::PaintExt;
+///
+/// fn main() -> Result<(), String> {
+///     let white = "hello".color("#ffffff")?;
+///     let red_bg = "error".bg_color("FF0000")?;
+///     assert!(white.contains("hello"));
+///     assert!(red_bg.contains("error"));
+///     Ok(())
+/// }
+/// ```
+pub trait PaintExt {
+    /// Color the text with a foreground hex color.
+    ///
+    /// ```rust
+    /// use color_helper::PaintExt;
+    ///
+    /// fn main() -> Result<(), String> {
+    ///     let text = "hi".color("#0f0")?;
+    ///     assert!(text.contains("hi"));
+    ///     Ok(())
+    /// }
+    /// ```
+    fn color(&self, hex: &str) -> Result<String, String>;
+
+    /// Color the background behind the text with a hex color.
+    ///
+    /// ```rust
+    /// use color_helper::PaintExt;
+    ///
+    /// fn main() -> Result<(), String> {
+    ///     let text = "hi".bg_color("#ff0000")?;
+    ///     assert!(text.contains("hi"));
+    ///     Ok(())
+    /// }
+    /// ```
+    fn bg_color(&self, hex: &str) -> Result<String, String>;
+}
+
+impl PaintExt for str {
+    fn color(&self, hex: &str) -> Result<String, String> {
+        Ok(paint(self, Color::from_hex(hex)?))
+    }
+
+    fn bg_color(&self, hex: &str) -> Result<String, String> {
+        Ok(paint_bg(self, Color::from_hex(hex)?))
+    }
+}

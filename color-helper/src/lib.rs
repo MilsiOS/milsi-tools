@@ -17,6 +17,7 @@
 //! - Named colors such as [`red`], [`blue`] and [`gray`], plus all bright variants.
 //! - Background colors with [`paint_bg`].
 //! - True RGB colors with [`paint_rgb`] and [`paint_bg_rgb`].
+//! - Your own colors from hex strings with [`Color::from_hex`] and [`PaintExt`].
 //! - Text styles such as [`bold`], [`underline`] and [`blink`].
 //! - Several styles at once with [`paint_styles`].
 //! - Remove codes with [`strip_ansi`] and clean untrusted text with [`sanitize`].
@@ -35,7 +36,7 @@ pub mod style;
 
 pub use color::Color;
 pub use paint::{
-    blink, blue, bold, cyan, dim, gray, green, hidden, italic, magenta, paint, paint_bg,
+    PaintExt, blink, blue, bold, cyan, dim, gray, green, hidden, italic, magenta, paint, paint_bg,
     paint_bg_rgb, paint_full, paint_full_bg, paint_rgb, paint_style, paint_styles, red, reverse,
     sanitize, strike, strip_ansi, underline, white, yellow,
 };

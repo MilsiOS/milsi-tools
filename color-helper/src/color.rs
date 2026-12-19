@@ -61,6 +61,53 @@ impl Color {
         Color::Rgb(r, g, b)
     }
 
+    /// Build a true RGB color from a hex string.
+    ///
+    /// Accepts `#FFF`, `FFF`, `#FFFFFF` and `FFFFFF`. Letters may be upper or
+    /// lower case. A three-digit value is expanded by repeating each digit,
+    /// so `#ABC` means `AABBCC`.
+    ///
+    /// Returns an error if the string has the wrong length or contains a
+    /// character that is not a hex digit.
+    ///
+    /// ```rust
+    /// use color_helper::Color;
+    ///
+    /// assert_eq!(Color::from_hex("#fff"), Ok(Color::Rgb(255, 255, 255)));
+    /// assert_eq!(Color::from_hex("FF0000"), Ok(Color::Rgb(255, 0, 0)));
+    /// assert_eq!(Color::from_hex("#abc"), Ok(Color::Rgb(170, 187, 204)));
+    /// assert!(Color::from_hex("#12").is_err());
+    /// assert!(Color::from_hex("#gggggg").is_err());
+    /// ```
+    pub fn from_hex(input: &str) -> Result<Color, String> {
+        let digits = input.strip_prefix('#').unwrap_or(input);
+        if !digits.chars().all(|c| c.is_ascii_hexdigit()) {
+            return Err(format!("invalid hex color '{}'", input));
+        }
+        let parse = |range: std::ops::Range<usize>| {
+            u8::from_str_radix(&digits[range], 16)
+                .map_err(|_| format!("invalid hex color '{}'", input))
+        };
+        match digits.len() {
+            3 => {
+                let r = parse(0..1)?;
+                let g = parse(1..2)?;
+                let b = parse(2..3)?;
+                Ok(Color::Rgb(r * 17, g * 17, b * 17))
+            }
+            6 => {
+                let r = parse(0..2)?;
+                let g = parse(2..4)?;
+                let b = parse(4..6)?;
+                Ok(Color::Rgb(r, g, b))
+            }
+            _ => Err(format!(
+                "invalid hex color '{}': expected 3 or 6 hex digits",
+                input
+            )),
+        }
+    }
+
     /// Return the foreground escape code, without the surrounding `ESC[` and `m`.
     ///
     /// For `Color::Rgb` the result contains several numbers joined by `;`.

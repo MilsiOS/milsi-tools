@@ -6,7 +6,7 @@ Easy ANSI colors and styles for console output in Rust.
 
 ```toml
 [dependencies]
-color-helper = "0.1.8"
+color-helper = "0.1.9"
 ```
 
 ## Quick start
@@ -30,6 +30,29 @@ fn main() {
 - `paint_rgb` / `paint_bg_rgb` for true-color output.
 - `paint_styles` to combine several styles in one sequence.
 - `strip_ansi` to remove color codes from a string (useful for logs or tests).
+- Your own colors from hex strings with `Color::from_hex` and `PaintExt`.
+
+## Custom colors from hex
+
+```rust
+use color_helper::{Color, PaintExt, paint};
+
+fn main() -> Result<(), String> {
+    let brand = Color::from_hex("#6a5acd")?;
+    println!("{}", paint("Brand color", brand));
+    println!("{}", "white text".color("#ffffff")?);
+    println!("{}", "red background".bg_color("FF0000")?);
+    println!("{}", "short form".color("#0f0")?);
+    Ok(())
+}
+```
+
+`Color::from_hex` accepts `#FFF`, `FFF`, `#FFFFFF` and `FFFFFF`. A three-digit
+value repeats each digit, so `#0f0` means `#00ff00`. Invalid strings return an
+`Err(String)` that explains the problem. The `.color()` and `.bg_color()` methods
+come from the `PaintExt` trait, so import it before using them.
+
+Run the example with `cargo run --example custom_colors`.
 
 ## Security helpers
 
