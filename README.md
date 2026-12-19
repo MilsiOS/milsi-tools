@@ -14,7 +14,7 @@
 
 <p align="center">
   <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Rust/rust3.svg" alt="Rust">
-  <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/PowerShell/powershell3.svg" alt="PowerShell">
+  <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/PowerShell/powershell.svg" alt="PowerShell">
   <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/Linux/linux3.svg" alt="Linux">
 </p>
 
