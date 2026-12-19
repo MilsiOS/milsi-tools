@@ -11,3 +11,6 @@ documentation = "https://docs.rs/color-helper"
 [lib]
 name = "color_helper"
 path = "src/lib.rs"
+
+[dependencies]
+input-helper = "0.2.1"
