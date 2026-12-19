@@ -1,4 +1,4 @@
-use crate::io_utils::input;
+﻿use crate::io_utils::input;
 use std::str::FromStr;
 
 pub fn input_int(prompt: &str) -> Option<i64> {

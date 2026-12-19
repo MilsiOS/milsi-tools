@@ -1,6 +1,6 @@
 [package]
 name = "color-helper"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Easy ANSI colors and styles for console output"
 license = "MIT"
