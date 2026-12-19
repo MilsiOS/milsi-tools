@@ -49,12 +49,12 @@ Add only what you need:
 
 ```toml
 [dependencies]
-input-helper = "0.2.8"
-color-helper = "0.1.10"
-milsi-config = "0.1.5"
-axum-helper = "0.1.4"
-reqwest-helper = "0.1.4"
-api-helper = "0.1.4"
+input-helper = "0.2.9"
+color-helper = "0.1.11"
+milsi-config = "0.1.6"
+axum-helper = "0.1.5"
+reqwest-helper = "0.1.5"
+api-helper = "0.1.5"
 ```
 
 Ask a question and print the answer in color:
