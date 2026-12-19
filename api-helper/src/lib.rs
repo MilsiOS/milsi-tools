@@ -23,6 +23,10 @@
 //!     .route("/health", get(|| async { "ok" }));
 //! ```
 
+pub mod security;
+
+pub use security::{secure_eq, sha1_hex, sha1_verify, sha256_hex, sha256_verify};
+
 use axum::Json;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
@@ -144,6 +148,10 @@ pub fn api_router() -> axum::Router {
 
 /// Fetch JSON from another API.
 pub async fn fetch_json<T: DeserializeOwned>(url: &str) -> Result<T, String> {
+    let lower = url.to_ascii_lowercase();
+    if !lower.starts_with("http://") && !lower.starts_with("https://") {
+        return Err("unsupported URL scheme".to_string());
+    }
     let client = reqwest::Client::new();
     let response = client.get(url).send().await.map_err(|e| e.to_string())?;
     if !response.status().is_success() {

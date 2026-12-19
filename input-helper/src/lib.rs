@@ -2,6 +2,7 @@ mod io_utils;
 mod loops;
 mod parse;
 mod password;
+pub mod security;
 
 pub use io_utils::{input, input_line, input_line_opt, input_opt, input_raw};
 pub use loops::{
@@ -13,3 +14,4 @@ pub use parse::{
     input_usize,
 };
 pub use password::{input_password, input_password_confirm, input_password_required};
+pub use security::{secure_eq, sha1_hex, sha1_verify, sha256_hex, sha256_verify};

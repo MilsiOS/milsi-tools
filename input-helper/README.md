@@ -8,7 +8,7 @@ Add this to your Cargo.toml:
 
 ```toml
 [dependencies]
-input-helper = "0.2.3"
+input-helper = "0.2.4"
 ```
 
 Or run:
@@ -47,6 +47,20 @@ loop helpers stop instead of hanging. They return a safe default: `0` for
 numbers, an empty string for text and passwords, `false` for yes/no.
 Use `input_opt` or `input_line_opt` if you need to tell "no input" apart from
 an empty line.
+
+## Security helpers
+
+```rust
+use input_helper::*;
+
+let hash = sha256_hex(b"secret");
+assert!(sha256_verify(b"secret", &hash));
+assert!(secure_eq("token", "token"));
+```
+
+`sha1_hex` and `sha256_hex` return lowercase hex. `sha1_verify`, `sha256_verify`
+and `secure_eq` compare in constant time. SHA-1 is for compatibility only;
+use SHA-256 for new code.
 
 ## Documentation
 

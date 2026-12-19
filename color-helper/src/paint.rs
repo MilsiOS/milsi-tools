@@ -68,6 +68,13 @@ pub fn paint_full_bg(text: &str, color: Color, bg: Color, style: Style) -> Strin
     )
 }
 
+pub fn sanitize(text: &str) -> String {
+    strip_ansi(text)
+        .chars()
+        .filter(|c| !c.is_control() || *c == '\n' || *c == '\t')
+        .collect()
+}
+
 pub fn bold(text: &str) -> String {
     paint_style(text, Style::Bold)
 }

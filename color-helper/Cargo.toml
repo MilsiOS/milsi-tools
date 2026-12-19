@@ -1,6 +1,6 @@
 [package]
 name = "color-helper"
-version = "0.1.5"
+version = "0.1.6"
 edition = "2024"
 description = "Easy ANSI colors and styles for console output"
 license = "MIT"
@@ -12,5 +12,9 @@ documentation = "https://docs.rs/color-helper"
 name = "color_helper"
 path = "src/lib.rs"
 
+[dependencies]
+sha1 = "0.10"
+sha2 = "0.10"
+
 [dev-dependencies]
-input-helper = "0.2.3"
+input-helper = "0.2.4"

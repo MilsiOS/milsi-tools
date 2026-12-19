@@ -6,7 +6,7 @@ Small helpers for building axum web services.
 
 ```toml
 [dependencies]
-axum-helper = "0.1.0"
+axum-helper = "0.1.1"
 ```
 
 ## Quick start
@@ -36,6 +36,19 @@ let app = Router::new()
 - `json_error` / `json_with_status` — JSON responses.
 - `not_found` — fallback handler.
 - `health_router` — a router with `/health`.
+
+## Security helpers
+
+```rust
+use axum_helper::*;
+
+let hash = sha256_hex(b"secret");
+assert!(sha256_verify(b"secret", &hash));
+assert!(secure_eq("token", "token"));
+```
+
+`sha1_hex`, `sha256_hex`, `sha1_verify`, `sha256_verify` and `secure_eq` use
+constant-time comparison. SHA-1 is for compatibility only.
 
 ## Docs
 

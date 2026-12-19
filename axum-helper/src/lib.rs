@@ -21,6 +21,10 @@
 //! - [`health_router`] — a router with a `/health` endpoint.
 //! - [`not_found`] — a fallback handler for unmatched routes.
 
+pub mod security;
+
+pub use security::{secure_eq, sha1_hex, sha1_verify, sha256_hex, sha256_verify};
+
 use axum::Json;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};

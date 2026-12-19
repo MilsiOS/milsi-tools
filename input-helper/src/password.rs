@@ -24,7 +24,7 @@ pub fn input_password_confirm(prompt: &str) -> String {
     loop {
         match read_password("Confirm password: ") {
             None => return String::new(),
-            Some(s) if s == first => return first,
+            Some(s) if crate::security::secure_eq(&s, &first) => return first,
             _ => println!("Error: passwords do not match."),
         }
     }

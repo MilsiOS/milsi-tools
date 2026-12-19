@@ -6,7 +6,7 @@ Fast and simple building blocks for APIs in Rust.
 
 ```toml
 [dependencies]
-api-helper = "0.1.0"
+api-helper = "0.1.1"
 ```
 
 ## Quick start
@@ -36,6 +36,19 @@ let app = Router::new()
 - `AppState` — shared state for `axum`'s `State`.
 - `api_router` — health endpoint plus not-found fallback.
 - `fetch_json` — quick call to another API.
+
+## Security helpers
+
+```rust
+use api_helper::*;
+
+let hash = sha256_hex(b"secret");
+assert!(sha256_verify(b"secret", &hash));
+```
+
+`fetch_json` rejects URLs that are not `http://` or `https://`.
+`sha1_hex`, `sha256_hex`, `sha1_verify`, `sha256_verify` and `secure_eq` use
+constant-time comparison. SHA-1 is for compatibility only.
 
 ## Docs
 

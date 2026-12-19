@@ -6,13 +6,13 @@ Easy config loading from TOML, ENV, INI and YAML with defaults.
 
 ```toml
 [dependencies]
-milsi-config = "0.1.1"
+milsi-config = "0.1.2"
 ```
 
 ## Quick start
 
 ```rust
-use config_helper::*;
+use milsi_config::*;
 
 fn main() {
     let mut cfg = Config::new();
@@ -62,6 +62,18 @@ let cfg = ConfigBuilder::new()
     .env_override("APP_PORT", "port")
     .build();
 ```
+
+## Security helpers
+
+```rust
+use milsi_config::*;
+
+let hash = sha256_hex(b"secret");
+assert!(sha256_verify(b"secret", &hash));
+```
+
+`sha1_hex`, `sha256_hex`, `sha1_verify`, `sha256_verify` and `secure_eq` use
+constant-time comparison. SHA-1 is for compatibility only.
 
 ## Authors
 

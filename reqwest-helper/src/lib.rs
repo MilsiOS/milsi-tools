@@ -26,6 +26,10 @@
 //! - [`ClientExt`] — extension methods on `reqwest::Client`.
 //! - [`fetch_json`] / [`fetch_text`] — one-shot helpers.
 
+pub mod security;
+
+pub use security::{secure_eq, sha1_hex, sha1_verify, sha256_hex, sha256_verify};
+
 use serde::de::DeserializeOwned;
 
 /// An HTTP error.
@@ -89,8 +93,18 @@ pub trait ClientExt {
     ) -> impl std::future::Future<Output = HttpResult<T>> + Send;
 }
 
+fn check_url(url: &str) -> HttpResult<()> {
+    let lower = url.to_ascii_lowercase();
+    if lower.starts_with("http://") || lower.starts_with("https://") {
+        Ok(())
+    } else {
+        Err(HttpError::new("unsupported URL scheme"))
+    }
+}
+
 impl ClientExt for reqwest::Client {
     async fn get_text(&self, url: &str) -> HttpResult<String> {
+        check_url(url)?;
         let response = self
             .get(url)
             .send()
@@ -107,6 +121,7 @@ impl ClientExt for reqwest::Client {
     }
 
     async fn get_json<T: DeserializeOwned>(&self, url: &str) -> HttpResult<T> {
+        check_url(url)?;
         let response = self
             .get(url)
             .send()
@@ -139,6 +154,7 @@ pub async fn post_json<T: DeserializeOwned>(
     url: &str,
     body: &serde_json::Value,
 ) -> HttpResult<T> {
+    check_url(url)?;
     let response = client
         .post(url)
         .json(body)
