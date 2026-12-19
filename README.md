@@ -36,7 +36,7 @@ Install:
 
 ```toml
 [dependencies]
-input-helper = "0.2.0"
+input-helper = "0.2.2"
 ```
 
 Or with Cargo:
