@@ -1,0 +1,7 @@
+[package]
+name = "ch-proficient"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+color-helper = "0.1.4"

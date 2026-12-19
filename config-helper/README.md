@@ -6,7 +6,7 @@ Easy config loading from TOML, ENV, INI and YAML with defaults.
 
 ```toml
 [dependencies]
-milsi-config = "0.1.0"
+milsi-config = "0.1.1"
 ```
 
 ## Quick start
@@ -39,6 +39,19 @@ fn main() {
 ```rust
 let cfg = Config::load("config.toml").unwrap();
 ```
+
+## Duplicate keys
+
+By default the last value wins. You can choose a different policy when loading:
+
+```rust
+use milsi_config::{Config, DuplicatePolicy};
+
+let cfg = Config::load_with_policy("config.env", DuplicatePolicy::Ignore)?;
+// or DuplicatePolicy::Reject — returns an error listing every conflict
+```
+
+Policies: `Overwrite` (last wins), `Ignore` (first wins), `Reject` (fail with a list of conflicting keys). Useful when the same config is deployed to several servers — `Reject` tells you exactly where values disagree.
 
 ## Builder with defaults and ENV overrides
 

@@ -1,6 +1,6 @@
 [package]
 name = "milsi-config"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Easy config loading from TOML, ENV, INI and YAML with defaults"
 license = "MIT"
