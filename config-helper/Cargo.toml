@@ -1,7 +1,8 @@
 [package]
 name = "milsi-config"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2024"
+rust-version = "1.88"
 description = "Easy config loading from TOML, ENV, INI and YAML with defaults"
 license = "MIT"
 authors = ["Milsidie & Sinvides"]
@@ -13,7 +14,7 @@ name = "milsi_config"
 path = "src/lib.rs"
 
 [dependencies]
-toml = "0.8"
-serde_yaml = "0.9"
-sha1 = "0.10"
-sha2 = "0.10"
+toml = "=0.8.23"
+serde_yaml = "=0.9.34"
+sha1 = "=0.10.7"
+sha2 = "=0.10.9"

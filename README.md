@@ -149,15 +149,28 @@ New programmers are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, 
 
 ## Continuous integration
 
-Five workflows run on `main` and on pull requests:
+Six workflows run on `main` and on pull requests:
 
 1. `01-tests.yml` — tests and doc tests for every crate.
 2. `02-format-lint.yml` — formatting and Clippy with `-D warnings`.
 3. `03-docs.yml` — rustdoc with `-D warnings` and docs.rs metadata check.
 4. `04-publish.yml` — publishes changed crates to crates.io when their version increases.
 5. `05-verify-release.yml` — version sync, edition 2024, and package checks.
+6. `06-compatibility.yml` — checks Rust 1.88 (MSRV) and builds sample consumers in edition 2021 and 2024.
 
 Publishing needs the `CARGO_REGISTRY_TOKEN` secret configured in the repository settings.
+
+## Dependency and edition policy
+
+Every crate declares `rust-version = "1.88"` and pins its direct dependencies to
+exact versions with `=`. An update is an explicit change to `Cargo.toml`, never
+a surprise from a wildcard range. Each release is tested against the pinned
+versions and against the current stable compiler.
+
+The crates are written in edition 2024. Edition is not inherited by consumers:
+a project in edition 2021 or edition 2024 can use all six crates. Both cases are
+built in CI. Public APIs only change in a new minor or major version, so an
+update never removes a function you already use.
 
 ## Security
 

@@ -1,7 +1,8 @@
 [package]
 name = "reqwest-helper"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
+rust-version = "1.88"
 description = "Small helpers for HTTP client code with reqwest"
 license = "MIT"
 authors = ["Milsidie & Sinvides"]
@@ -13,11 +14,11 @@ name = "reqwest_helper"
 path = "src/lib.rs"
 
 [dependencies]
-reqwest = { version = "0.12", features = ["json"] }
-serde = { version = "1", features = ["derive"] }
-serde_json = "1"
-sha1 = "0.10"
-sha2 = "0.10"
+reqwest = { version = "=0.12.28", features = ["json"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+sha1 = "=0.10.7"
+sha2 = "=0.10.9"
 
 [dev-dependencies]
-tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tokio = { version = "=1.54.2", features = ["macros", "rt-multi-thread"] }

@@ -6,7 +6,7 @@ Easy ANSI colors and styles for console output in Rust.
 
 ```toml
 [dependencies]
-color-helper = "0.1.6"
+color-helper = "0.1.7"
 ```
 
 ## Quick start

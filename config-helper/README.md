@@ -6,7 +6,7 @@ Easy config loading from TOML, ENV, INI and YAML with defaults.
 
 ```toml
 [dependencies]
-milsi-config = "0.1.2"
+milsi-config = "0.1.3"
 ```
 
 ## Quick start

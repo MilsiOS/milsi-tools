@@ -1,0 +1,75 @@
+name: 06 - Compatibility
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  msrv:
+    name: Check minimum Rust version
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust 1.88
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.88.0
+      - name: Check every crate with the pinned dependencies
+        shell: pwsh
+        run: |
+          $crates = @('config-helper','input-helper','color-helper','axum-helper','reqwest-helper','api-helper')
+          foreach ($c in $crates) {
+            Write-Host "--- msrv: $c ---"
+            Push-Location $c
+            cargo check --all-targets --locked
+            if ($LASTEXITCODE -ne 0) { throw "MSRV check failed in $c" }
+            Pop-Location
+          }
+
+  consumers:
+    name: Build edition 2021 and 2024 consumers
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Build a consumer for each edition
+        shell: pwsh
+        run: |
+          $root = ((Get-Location).Path -replace '\\','/')
+          foreach ($edition in @('2021','2024')) {
+            $dir = Join-Path $root "compat-$edition"
+            New-Item -ItemType Directory -Force -Path (Join-Path $dir 'src') | Out-Null
+            $lines = @(
+              '[package]',
+              ('name = "compat-{0}"' -f $edition),
+              'version = "0.0.0"',
+              ('edition = "{0}"' -f $edition),
+              '',
+              '[dependencies]',
+              ('input-helper = {{ path = "{0}/input-helper" }}' -f $root),
+              ('color-helper = {{ path = "{0}/color-helper" }}' -f $root),
+              ('milsi-config = {{ path = "{0}/config-helper" }}' -f $root),
+              ('axum-helper = {{ path = "{0}/axum-helper" }}' -f $root),
+              ('reqwest-helper = {{ path = "{0}/reqwest-helper" }}' -f $root),
+              ('api-helper = {{ path = "{0}/api-helper" }}' -f $root)
+            )
+            [IO.File]::WriteAllLines((Join-Path $dir 'Cargo.toml'), $lines)
+            $main = @(
+              'fn main() {',
+              '    let _ = color_helper::red("ok");',
+              '    let _ = input_helper::sha256_hex(b"x");',
+              '    let _ = milsi_config::Config::new();',
+              '    let _ = axum_helper::AppError::internal("x");',
+              '    let _ = reqwest_helper::HttpError::new("x");',
+              '    let _ = api_helper::ApiError::internal("x");',
+              '}'
+            )
+            [IO.File]::WriteAllLines((Join-Path $dir 'src/main.rs'), $main)
+            Push-Location $dir
+            cargo check
+            if ($LASTEXITCODE -ne 0) { throw "Consumer with edition $edition failed" }
+            Pop-Location
+          }

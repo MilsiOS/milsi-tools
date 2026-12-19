@@ -8,7 +8,7 @@ Add this to your Cargo.toml:
 
 ```toml
 [dependencies]
-input-helper = "0.2.4"
+input-helper = "0.2.5"
 ```
 
 Or run:

@@ -1,4 +1,10 @@
 target/
 Cargo.lock
+!input-helper/Cargo.lock
+!color-helper/Cargo.lock
+!config-helper/Cargo.lock
+!axum-helper/Cargo.lock
+!reqwest-helper/Cargo.lock
+!api-helper/Cargo.lock
 *.pdb
 .DS_Store
