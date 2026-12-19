@@ -15,8 +15,8 @@ fn int_value() {
 
 #[test]
 fn float_value() {
-    let v = Value::Float(3.14);
-    assert!((v.as_f64().unwrap() - 3.14).abs() < 0.001);
+    let v = Value::Float(2.5);
+    assert!((v.as_f64().unwrap() - 2.5).abs() < 0.001);
 }
 
 #[test]

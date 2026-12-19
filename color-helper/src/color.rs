@@ -20,6 +20,10 @@ pub enum Color {
 }
 
 impl Color {
+    pub fn from_rgb(r: u8, g: u8, b: u8) -> Self {
+        Color::Rgb(r, g, b)
+    }
+
     pub fn code(&self) -> String {
         match self {
             Color::Black => "30".to_string(),

@@ -8,6 +8,7 @@ Here is every function in input-helper at a glance.
 - `input_raw(prompt)` — ask for text, get exactly what was typed.
 - `input_line()` — read a line with no question.
 - `input_opt(prompt)` — read safely, returns `Some` or `None`.
+- `input_line_opt()` — read a line with no question, returns `None` at end of input.
 
 ## Types
 
@@ -26,6 +27,7 @@ Here is every function in input-helper at a glance.
 - `input_int_loop(prompt)` — whole number until valid.
 - `input_f64_loop(prompt)` — decimal number until valid.
 - `input_parse_loop::<T>(prompt, err)` — any type until valid.
+- `input_int_in_range(prompt, min, max)` — whole number inside a range.
 
 ## Required fields
 
@@ -41,3 +43,7 @@ Here is every function in input-helper at a glance.
 
 - `input_password(prompt)` — hidden password input.
 - `input_password_required(prompt)` — hidden password that cannot be empty.
+- `input_password_confirm(prompt)` — hidden password typed twice, checks they match.
+
+All loop helpers stop at end of input and return a safe default instead of
+waiting forever. See `docs/06-reference/02-errors.md`.

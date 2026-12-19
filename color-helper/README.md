@@ -6,7 +6,7 @@ Easy ANSI colors and styles for console output in Rust.
 
 ```toml
 [dependencies]
-color-helper = "0.1.4"
+color-helper = "0.1.5"
 ```
 
 ## Quick start
@@ -26,7 +26,10 @@ fn main() {
 - 16 named colors plus true RGB.
 - Background colors.
 - Text styles: bold, dim, italic, underline, blink, reverse, hidden, strike.
-- Short helpers like `red`, `green`, `bold`, `underline`.
+- Short helpers like `red`, `green`, `bold`, `underline`, `blink`, `reverse`, `hidden`.
+- `paint_rgb` / `paint_bg_rgb` for true-color output.
+- `paint_styles` to combine several styles in one sequence.
+- `strip_ansi` to remove color codes from a string (useful for logs or tests).
 
 ## Works with input-helper
 

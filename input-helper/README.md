@@ -8,7 +8,7 @@ Add this to your Cargo.toml:
 
 ```toml
 [dependencies]
-input-helper = "0.2.2"
+input-helper = "0.2.3"
 ```
 
 Or run:
@@ -27,6 +27,26 @@ fn main() {
     println!("Hello, {}!", name);
 }
 ```
+
+## Ranged numbers and confirmation
+
+```rust
+use input_helper::*;
+
+let age = input_int_in_range("Age (0-120): ", 0, 120);
+let pass = input_password_confirm("New password: ");
+```
+
+`input_int_in_range` keeps asking until the number fits the range.
+`input_password_confirm` asks twice and checks that both values match.
+
+## End of input
+
+When stdin is closed (for example, input is piped from an empty file), the
+loop helpers stop instead of hanging. They return a safe default: `0` for
+numbers, an empty string for text and passwords, `false` for yes/no.
+Use `input_opt` or `input_line_opt` if you need to tell "no input" apart from
+an empty line.
 
 ## Documentation
 

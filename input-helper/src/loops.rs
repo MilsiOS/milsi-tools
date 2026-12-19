@@ -1,34 +1,68 @@
-use crate::io_utils::input;
-use crate::parse::{input_int, input_f64, input_parse};
+use crate::io_utils::input_opt;
 
 pub fn input_int_loop(prompt: &str) -> i64 {
     loop {
-        if let Some(v) = input_int(prompt) { return v; }
+        match input_opt(prompt) {
+            None => return 0,
+            Some(s) => {
+                if let Ok(v) = s.parse() { return v; }
+            }
+        }
         println!("Error: enter a whole number.");
     }
 }
 
 pub fn input_f64_loop(prompt: &str) -> f64 {
     loop {
-        if let Some(v) = input_f64(prompt) { return v; }
+        match input_opt(prompt) {
+            None => return 0.0,
+            Some(s) => {
+                if let Ok(v) = s.parse() { return v; }
+            }
+        }
         println!("Error: enter a number.");
     }
 }
 
 pub fn input_required(prompt: &str) -> String {
     loop {
-        let s = input(prompt);
-        if !s.is_empty() { return s; }
-        println!("Error: field cannot be empty.");
+        match input_opt(prompt) {
+            None => return String::new(),
+            Some(s) if !s.is_empty() => return s,
+            _ => println!("Error: field cannot be empty."),
+        }
+    }
+}
+
+pub fn input_int_in_range(prompt: &str, min: i64, max: i64) -> i64 {
+    assert!(min <= max, "input_int_in_range: min must be <= max");
+    loop {
+        match input_opt(prompt) {
+            None => return min,
+            Some(s) => {
+                if let Ok(v) = s.parse::<i64>()
+                    && (min..=max).contains(&v)
+                {
+                    return v;
+                }
+            }
+        }
+        println!("Error: enter a number from {} to {}.", min, max);
     }
 }
 
 pub fn input_choice(prompt: &str, options: &[&str]) -> usize {
     assert!(!options.is_empty(), "input_choice: options cannot be empty");
     loop {
-        let s = input(prompt);
-        if let Ok(n) = s.parse::<usize>() {
-            if n >= 1 && n <= options.len() { return n - 1; }
+        match input_opt(prompt) {
+            None => return 0,
+            Some(s) => {
+                if let Ok(n) = s.parse::<usize>()
+                    && (1..=options.len()).contains(&n)
+                {
+                    return n - 1;
+                }
+            }
         }
         println!("Error: enter a number from 1 to {}.", options.len());
     }
@@ -41,18 +75,25 @@ pub fn input_choice_value<'a>(prompt: &str, options: &'a [&'a str]) -> &'a str {
 
 pub fn input_yes_no(prompt: &str) -> bool {
     loop {
-        let s = input(prompt).to_lowercase();
-        match s.as_str() {
-            "y" | "yes" | "1" | "true" => return true,
-            "n" | "no" | "0" | "false" => return false,
-            _ => println!("Error: enter yes or no."),
+        match input_opt(prompt) {
+            None => return false,
+            Some(s) => match s.to_lowercase().as_str() {
+                "y" | "yes" | "1" | "true" => return true,
+                "n" | "no" | "0" | "false" => return false,
+                _ => println!("Error: enter yes or no."),
+            },
         }
     }
 }
 
-pub fn input_parse_loop<T: std::str::FromStr>(prompt: &str, err: &str) -> T {
+pub fn input_parse_loop<T: std::str::FromStr + Default>(prompt: &str, err: &str) -> T {
     loop {
-        if let Some(v) = input_parse::<T>(prompt) { return v; }
+        match input_opt(prompt) {
+            None => return T::default(),
+            Some(s) => {
+                if let Ok(v) = s.parse() { return v; }
+            }
+        }
         println!("{}", err);
     }
 }

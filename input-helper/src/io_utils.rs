@@ -22,6 +22,15 @@ pub fn input_line() -> String {
     s.trim().to_string()
 }
 
+pub fn input_line_opt() -> Option<String> {
+    let mut s = String::new();
+    match io::stdin().read_line(&mut s) {
+        Ok(0) => None,
+        Ok(_) => Some(s.trim().to_string()),
+        Err(_) => None,
+    }
+}
+
 pub fn input_opt(prompt: &str) -> Option<String> {
     print!("{}", prompt);
     let _ = io::stdout().flush();
