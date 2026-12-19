@@ -1,5 +1,5 @@
-use input_helper::*;
 use color_helper::*;
+use input_helper::*;
 
 fn main() {
     let name = input("Your name: ");

@@ -24,7 +24,11 @@ fn load_ini_file() {
 
 #[test]
 fn load_toml_file() {
-    fs::write("test.toml", "host = \"localhost\"\nport = 8080\n[db]\nuser = \"root\"\n").unwrap();
+    fs::write(
+        "test.toml",
+        "host = \"localhost\"\nport = 8080\n[db]\nuser = \"root\"\n",
+    )
+    .unwrap();
     let cfg = Config::load("test.toml").unwrap();
     assert_eq!(cfg.get_str("host"), Some("localhost".to_string()));
     assert_eq!(cfg.get_i64("port"), Some(8080));

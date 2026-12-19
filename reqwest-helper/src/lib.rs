@@ -38,12 +38,18 @@ pub struct HttpError {
 impl HttpError {
     /// Create an error from a message.
     pub fn new(message: impl Into<String>) -> Self {
-        Self { message: message.into(), status: None }
+        Self {
+            message: message.into(),
+            status: None,
+        }
     }
 
     /// Create an error from a status code.
     pub fn status(status: u16) -> Self {
-        Self { message: format!("HTTP {}", status), status: Some(status) }
+        Self {
+            message: format!("HTTP {}", status),
+            status: Some(status),
+        }
     }
 
     /// The error message.
@@ -77,26 +83,43 @@ pub trait ClientExt {
     fn get_text(&self, url: &str) -> impl std::future::Future<Output = HttpResult<String>> + Send;
 
     /// GET a URL and deserialize the body as JSON.
-    fn get_json<T: DeserializeOwned>(&self, url: &str) -> impl std::future::Future<Output = HttpResult<T>> + Send;
+    fn get_json<T: DeserializeOwned>(
+        &self,
+        url: &str,
+    ) -> impl std::future::Future<Output = HttpResult<T>> + Send;
 }
 
 impl ClientExt for reqwest::Client {
     async fn get_text(&self, url: &str) -> HttpResult<String> {
-        let response = self.get(url).send().await.map_err(|e| HttpError::new(e.to_string()))?;
+        let response = self
+            .get(url)
+            .send()
+            .await
+            .map_err(|e| HttpError::new(e.to_string()))?;
         let status = response.status().as_u16();
         if !response.status().is_success() {
             return Err(HttpError::status(status));
         }
-        response.text().await.map_err(|e| HttpError::new(e.to_string()))
+        response
+            .text()
+            .await
+            .map_err(|e| HttpError::new(e.to_string()))
     }
 
     async fn get_json<T: DeserializeOwned>(&self, url: &str) -> HttpResult<T> {
-        let response = self.get(url).send().await.map_err(|e| HttpError::new(e.to_string()))?;
+        let response = self
+            .get(url)
+            .send()
+            .await
+            .map_err(|e| HttpError::new(e.to_string()))?;
         let status = response.status().as_u16();
         if !response.status().is_success() {
             return Err(HttpError::status(status));
         }
-        response.json::<T>().await.map_err(|e| HttpError::new(e.to_string()))
+        response
+            .json::<T>()
+            .await
+            .map_err(|e| HttpError::new(e.to_string()))
     }
 }
 
@@ -126,5 +149,8 @@ pub async fn post_json<T: DeserializeOwned>(
     if !response.status().is_success() {
         return Err(HttpError::status(status));
     }
-    response.json::<T>().await.map_err(|e| HttpError::new(e.to_string()))
+    response
+        .json::<T>()
+        .await
+        .map_err(|e| HttpError::new(e.to_string()))
 }

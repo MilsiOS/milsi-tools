@@ -5,7 +5,9 @@ pub fn input_int_loop(prompt: &str) -> i64 {
         match input_opt(prompt) {
             None => return 0,
             Some(s) => {
-                if let Ok(v) = s.parse() { return v; }
+                if let Ok(v) = s.parse() {
+                    return v;
+                }
             }
         }
         println!("Error: enter a whole number.");
@@ -17,7 +19,9 @@ pub fn input_f64_loop(prompt: &str) -> f64 {
         match input_opt(prompt) {
             None => return 0.0,
             Some(s) => {
-                if let Ok(v) = s.parse() { return v; }
+                if let Ok(v) = s.parse() {
+                    return v;
+                }
             }
         }
         println!("Error: enter a number.");
@@ -69,7 +73,10 @@ pub fn input_choice(prompt: &str, options: &[&str]) -> usize {
 }
 
 pub fn input_choice_value<'a>(prompt: &str, options: &'a [&'a str]) -> &'a str {
-    assert!(!options.is_empty(), "input_choice_value: options cannot be empty");
+    assert!(
+        !options.is_empty(),
+        "input_choice_value: options cannot be empty"
+    );
     options[input_choice(prompt, options)]
 }
 
@@ -91,7 +98,9 @@ pub fn input_parse_loop<T: std::str::FromStr + Default>(prompt: &str, err: &str)
         match input_opt(prompt) {
             None => return T::default(),
             Some(s) => {
-                if let Ok(v) = s.parse() { return v; }
+                if let Ok(v) = s.parse() {
+                    return v;
+                }
             }
         }
         println!("{}", err);

@@ -1,5 +1,5 @@
-use axum::{extract::State, routing::get, Json, Router};
-use api_helper::{created, ok, ApiError, ApiResult, AppState};
+use api_helper::{ApiError, ApiResult, AppState, created, ok};
+use axum::{Json, Router, extract::State, routing::get};
 
 async fn hello() -> Json<String> {
     ok("Hello from api-helper".to_string())
@@ -29,7 +29,9 @@ async fn main() {
         .route("/health", get(|| async { "ok" }))
         .with_state(shared);
 
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000").await.unwrap();
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
+        .await
+        .unwrap();
     println!("listening on {}", listener.local_addr().unwrap());
     axum::serve(listener, app).await.unwrap();
 }

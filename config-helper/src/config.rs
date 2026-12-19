@@ -1,8 +1,8 @@
+use crate::duplicate::DuplicatePolicy;
+use crate::loader::{load_file, load_file_with_policy};
+use crate::value::Value;
 use std::collections::HashMap;
 use std::path::Path;
-use crate::value::Value;
-use crate::loader::{load_file, load_file_with_policy};
-use crate::duplicate::DuplicatePolicy;
 
 #[derive(Debug, Clone, Default)]
 pub struct Config {
@@ -11,7 +11,9 @@ pub struct Config {
 
 impl Config {
     pub fn new() -> Self {
-        Config { data: HashMap::new() }
+        Config {
+            data: HashMap::new(),
+        }
     }
 
     pub fn load<P: AsRef<Path>>(path: P) -> Result<Self, String> {
@@ -20,7 +22,10 @@ impl Config {
     }
 
     /// Load a file with a specific policy for repeated keys.
-    pub fn load_with_policy<P: AsRef<Path>>(path: P, policy: DuplicatePolicy) -> Result<Self, String> {
+    pub fn load_with_policy<P: AsRef<Path>>(
+        path: P,
+        policy: DuplicatePolicy,
+    ) -> Result<Self, String> {
         let data = load_file_with_policy(path.as_ref(), policy)?;
         Ok(Config { data })
     }

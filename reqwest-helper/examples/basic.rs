@@ -1,4 +1,4 @@
-use reqwest_helper::{fetch_json, HttpError};
+use reqwest_helper::{HttpError, fetch_json};
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]

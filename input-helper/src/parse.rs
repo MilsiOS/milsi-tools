@@ -1,4 +1,4 @@
-﻿use crate::io_utils::input;
+use crate::io_utils::input;
 use std::str::FromStr;
 
 pub fn input_int(prompt: &str) -> Option<i64> {
@@ -18,7 +18,11 @@ pub fn input_char(prompt: &str) -> Option<char> {
     let s = input(prompt);
     let mut chars = s.chars();
     let c = chars.next()?;
-    if chars.next().is_none() { Some(c) } else { None }
+    if chars.next().is_none() {
+        Some(c)
+    } else {
+        None
+    }
 }
 
 pub fn input_parse<T: FromStr>(prompt: &str) -> Option<T> {

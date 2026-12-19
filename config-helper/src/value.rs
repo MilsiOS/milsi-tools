@@ -54,37 +54,55 @@ impl Value {
 }
 
 impl From<String> for Value {
-    fn from(s: String) -> Self { Value::Str(s) }
+    fn from(s: String) -> Self {
+        Value::Str(s)
+    }
 }
 
 impl From<&str> for Value {
-    fn from(s: &str) -> Self { Value::Str(s.to_string()) }
+    fn from(s: &str) -> Self {
+        Value::Str(s.to_string())
+    }
 }
 
 impl From<i64> for Value {
-    fn from(i: i64) -> Self { Value::Int(i) }
+    fn from(i: i64) -> Self {
+        Value::Int(i)
+    }
 }
 
 impl From<i32> for Value {
-    fn from(i: i32) -> Self { Value::Int(i as i64) }
+    fn from(i: i32) -> Self {
+        Value::Int(i as i64)
+    }
 }
 
 impl From<u16> for Value {
-    fn from(i: u16) -> Self { Value::Int(i as i64) }
+    fn from(i: u16) -> Self {
+        Value::Int(i as i64)
+    }
 }
 
 impl From<u32> for Value {
-    fn from(i: u32) -> Self { Value::Int(i as i64) }
+    fn from(i: u32) -> Self {
+        Value::Int(i as i64)
+    }
 }
 
 impl From<usize> for Value {
-    fn from(i: usize) -> Self { Value::Int(i as i64) }
+    fn from(i: usize) -> Self {
+        Value::Int(i as i64)
+    }
 }
 
 impl From<f64> for Value {
-    fn from(f: f64) -> Self { Value::Float(f) }
+    fn from(f: f64) -> Self {
+        Value::Float(f)
+    }
 }
 
 impl From<bool> for Value {
-    fn from(b: bool) -> Self { Value::Bool(b) }
+    fn from(b: bool) -> Self {
+        Value::Bool(b)
+    }
 }

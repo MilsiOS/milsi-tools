@@ -19,9 +19,16 @@ jobs:
           components: rustfmt, clippy
 
       - name: Check formatting
+        shell: pwsh
         run: |
-          cargo fmt --all -- --check
-        continue-on-error: true
+          $crates = @('config-helper','input-helper','color-helper','axum-helper','reqwest-helper','api-helper')
+          foreach ($c in $crates) {
+            Write-Host "--- fmt: $c ---"
+            Push-Location $c
+            cargo fmt --all -- --check
+            if ($LASTEXITCODE -ne 0) { throw "Formatting failed in $c. Run 'cargo fmt' in that crate." }
+            Pop-Location
+          }
 
       - name: Check all crates with Clippy
         shell: pwsh

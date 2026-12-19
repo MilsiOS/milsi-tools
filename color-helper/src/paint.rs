@@ -58,7 +58,14 @@ pub fn paint_full(text: &str, color: Color, style: Style) -> String {
 }
 
 pub fn paint_full_bg(text: &str, color: Color, bg: Color, style: Style) -> String {
-    format!("\x1b[{};{};{}m{}{}", style.code(), color.code(), bg.bg_code(), text, RESET)
+    format!(
+        "\x1b[{};{};{}m{}{}",
+        style.code(),
+        color.code(),
+        bg.bg_code(),
+        text,
+        RESET
+    )
 }
 
 pub fn bold(text: &str) -> String {

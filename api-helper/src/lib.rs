@@ -23,11 +23,11 @@
 //!     .route("/health", get(|| async { "ok" }));
 //! ```
 
+use axum::Json;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
-use axum::Json;
-use serde::de::DeserializeOwned;
 use serde::Serialize;
+use serde::de::DeserializeOwned;
 use std::sync::Arc;
 
 /// Convenient result type for API handlers.
@@ -43,7 +43,10 @@ pub struct ApiError {
 impl ApiError {
     /// Create a new error.
     pub fn new(status: StatusCode, message: impl Into<String>) -> Self {
-        Self { status, message: message.into() }
+        Self {
+            status,
+            message: message.into(),
+        }
     }
 
     /// `400 Bad Request`.
@@ -142,11 +145,7 @@ pub fn api_router() -> axum::Router {
 /// Fetch JSON from another API.
 pub async fn fetch_json<T: DeserializeOwned>(url: &str) -> Result<T, String> {
     let client = reqwest::Client::new();
-    let response = client
-        .get(url)
-        .send()
-        .await
-        .map_err(|e| e.to_string())?;
+    let response = client.get(url).send().await.map_err(|e| e.to_string())?;
     if !response.status().is_success() {
         return Err(format!("HTTP {}", response.status().as_u16()));
     }

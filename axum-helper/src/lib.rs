@@ -21,9 +21,9 @@
 //! - [`health_router`] — a router with a `/health` endpoint.
 //! - [`not_found`] — a fallback handler for unmatched routes.
 
+use axum::Json;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
-use axum::Json;
 use serde::Serialize;
 
 /// Convenient result type for handlers.
@@ -39,7 +39,10 @@ pub struct AppError {
 impl AppError {
     /// Create an error with a status code and message.
     pub fn new(status: StatusCode, message: impl Into<String>) -> Self {
-        Self { status, message: message.into() }
+        Self {
+            status,
+            message: message.into(),
+        }
     }
 
     /// A `400 Bad Request` error.

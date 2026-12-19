@@ -9,15 +9,21 @@ pub struct ConfigBuilder {
 
 impl ConfigBuilder {
     pub fn new() -> Self {
-        ConfigBuilder { data: HashMap::new() }
+        ConfigBuilder {
+            data: HashMap::new(),
+        }
     }
 
     pub fn from_config(cfg: Config) -> Self {
-        ConfigBuilder { data: cfg.into_map() }
+        ConfigBuilder {
+            data: cfg.into_map(),
+        }
     }
 
     pub fn default(mut self, key: &str, value: impl Into<Value>) -> Self {
-        self.data.entry(key.to_string()).or_insert_with(|| value.into());
+        self.data
+            .entry(key.to_string())
+            .or_insert_with(|| value.into());
         self
     }
 

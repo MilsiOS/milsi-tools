@@ -1,4 +1,4 @@
-use api_helper::{created, ok, ApiError, AppState};
+use api_helper::{ApiError, AppState, created, ok};
 
 #[test]
 fn ok_wraps_value() {

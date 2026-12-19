@@ -18,7 +18,9 @@ pub fn input_password_required(prompt: &str) -> String {
 
 pub fn input_password_confirm(prompt: &str) -> String {
     let first = input_password_required(prompt);
-    if first.is_empty() { return String::new(); }
+    if first.is_empty() {
+        return String::new();
+    }
     loop {
         match read_password("Confirm password: ") {
             None => return String::new(),
