@@ -2,39 +2,60 @@
 
 Fast and simple building blocks for APIs in Rust.
 
-## Install
+## Run the MilsiOS example
 
-```toml
-[dependencies]
-api-helper = "0.1.4"
+From the repository root, run the following command with Rust 1.88 or later.
+
+```sh
+cargo run --locked --manifest-path api-helper/Cargo.toml --example milsi
 ```
+
+Open [the greeting](http://localhost:3000/hello) or [the status page](http://localhost:3000/status).
+The [example](examples/milsi/main.rs) listens on all IPv4 interfaces.
+Use `127.0.0.1:3000` for local access only.
+
+[Инструкция на русском](examples/milsi/README.md)
 
 ## Quick start
 
-```rust
-use axum::{routing::get, Router};
-use api_helper::{api_router, ok, ApiError, ApiResult};
+The `Api` builder is available in this checkout. For an app in a sibling
+directory of `api-helper`, use the local crate in your `Cargo.toml`.
 
-async fn hello() -> ApiResult<String> {
-    ok("Hello".to_string())
-}
-
-async fn fail() -> ApiResult<String> {
-    Err(ApiError::bad_request("invalid input"))
-}
-
-let app = Router::new()
-    .route("/hello", get(hello))
-    .route("/fail", get(fail))
-    .merge(api_router());
+```toml
+[dependencies]
+api-helper = { path = "../api-helper" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
+
+Save this as `src/main.rs` and run `cargo run`.
+
+```rust
+use api_helper::{Api, Json, Value, created, json, ok};
+
+#[tokio::main]
+async fn main() -> std::io::Result<()> {
+    Api::new()
+        .get("/hello", ok(json!({ "message": "Hello!" })))
+        .post("/items", |Json(item): Json<Value>| async move {
+            created(item)
+        })
+        .serve("127.0.0.1:3000")
+        .await
+}
+```
+
+The POST example returns the submitted JSON with status 201 without storing it.
+Use `.set("name", "MilsiApp")` and `State<AppState>` to share values across requests.
+Call `.into_router()` to add Axum middleware or other HTTP methods.
+
+For the previously published helpers, use `api-helper = "0.1.4"`.
 
 ## What it does
 
 - `ApiError` / `ApiResult<T>` — JSON errors with status codes.
 - `ok` / `created` — ready JSON responses.
 - `AppState` — shared state for `axum`'s `State`.
-- `api_router` — health endpoint plus not-found fallback.
+- `Api::new()` and `api_router()` both include `GET /health` and a JSON 404 fallback.
 - `fetch_json` — quick call to another API.
 
 ## Security helpers

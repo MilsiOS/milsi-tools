@@ -2,6 +2,7 @@
 //!
 //! Everything you need to write a small JSON API in a few lines:
 //!
+//! - [`Api`] — register routes, share state and start the server.
 //! - [`ApiError`] / [`ApiResult`] — handler errors rendered as JSON.
 //! - [`ok`] / [`created`] — JSON responses with status codes.
 //! - [`AppState`] — shared state you can drop into `axum`'s `State`.
@@ -11,23 +12,25 @@
 //! # Quick start
 //!
 //! ```no_run
-//! use axum::{routing::get, Router};
-//! use api_helper::{api_router, ok, ApiResult};
+//! use api_helper::{Api, json, ok};
 //!
-//! async fn hello() -> axum::Json<String> {
-//!     ok("Hello".to_string())
+//! #[tokio::main]
+//! async fn main() -> std::io::Result<()> {
+//!     Api::new()
+//!         .get("/hello", ok(json!({ "message": "Hello!" })))
+//!         .serve("127.0.0.1:3000")
+//!         .await
 //! }
-//!
-//! let app: Router<()> = Router::new()
-//!     .route("/hello", get(hello))
-//!     .route("/health", get(|| async { "ok" }));
 //! ```
 
+mod api;
 pub mod security;
 
+pub use api::Api;
+pub use axum::{Json, extract::State};
 pub use security::{secure_eq, sha1_hex, sha1_verify, sha256_hex, sha256_verify};
+pub use serde_json::{Value, json};
 
-use axum::Json;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use serde::Serialize;
@@ -141,6 +144,10 @@ impl AppState {
 
 /// A router with `/health` and a not-found fallback.
 pub fn api_router() -> axum::Router {
+    default_routes()
+}
+
+fn default_routes<S: Clone + Send + Sync + 'static>() -> axum::Router<S> {
     axum::Router::new()
         .route("/health", axum::routing::get(|| async { "ok" }))
         .fallback(|| async { ApiError::not_found("route not found") })
